@@ -19,6 +19,7 @@ export interface AuthUser {
   profilePhoto: string | null;
   status: string;
   joinDate: string | null;
+  employmentStatus?: string;
 }
 
 interface UserRow {
@@ -34,6 +35,7 @@ interface UserRow {
   profile_photo: string | null;
   status: string;
   join_date: string | null;
+  employment_status: string | null;
   department_name: string | null;
   position_name: string | null;
 }
@@ -65,6 +67,7 @@ function mapUser(row: UserRow): AuthUser {
     profilePhoto: row.profile_photo,
     status: row.status,
     joinDate: row.join_date,
+    employmentStatus: row.employment_status ?? "active",
   };
 }
 

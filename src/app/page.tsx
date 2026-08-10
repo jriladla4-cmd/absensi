@@ -1,4 +1,4 @@
-import PayrollInApp from "@/components/PayrollInApp";
+import PayrollInApp from "@/components/app/PayrollInApp";
 
 export default function Home() {
   return (

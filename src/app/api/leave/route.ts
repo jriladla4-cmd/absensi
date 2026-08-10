@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { getAuthUser, requireAuth } from "@/lib/auth";
-import { listLeavesForUser, listAllLeaves, createLeave } from "@/lib/leave-db";
+import { listLeavesForUser, listAllLeaves, createLeave } from "@/lib/db/leave-db";
 import { jsonOk, handleApiError } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";

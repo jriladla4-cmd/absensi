@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PAYROLLIN - Smart HR Platform",
+  title: "HR System - Human Resources",
   description:
-    "Absensi, reimbursement, dan manajemen izin karyawan dalam satu platform enterprise.",
+    "Sistem HR untuk absensi, reimbursement, dan manajemen izin karyawan.",
   robots: {
     index: false,
     follow: false,
@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" className="h-full" suppressHydrationWarning>
       <body className="h-full antialiased">{children}</body>
     </html>
   );

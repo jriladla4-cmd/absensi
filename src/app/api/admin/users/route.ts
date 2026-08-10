@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { getAuthUser, requireAuth, requireAdmin } from "@/lib/auth";
-import { listUsers, createUser, updateUser, deleteUser } from "@/lib/users-db";
+import { ensureDatabase } from "@/lib/db/migrate";
+import { listUsers, createUser, toEmployeeListItem } from "@/lib/db/users-db";
 import { jsonOk, handleApiError } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";
@@ -11,16 +12,20 @@ const createSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
   phone: z.string().optional(),
+  nik: z.string().optional(),
+  address: z.string().optional(),
   departmentId: z.number().optional(),
   positionId: z.number().optional(),
+  divisionId: z.number().optional(),
   role: z.enum(["admin", "employee"]).optional(),
 });
 
 export async function GET(request: Request) {
   try {
+    await ensureDatabase();
     const user = requireAuth(await getAuthUser(request));
     requireAdmin(user);
-    const users = await listUsers();
+    const users = (await listUsers()).map(toEmployeeListItem);
     return jsonOk({ users });
   } catch (err) {
     return handleApiError(err);

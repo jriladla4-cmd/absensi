@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { getAuthUser, requireAuth, requireAdmin } from "@/lib/auth";
-import { updateUser, deleteUser } from "@/lib/users-db";
+import { updateUser, deleteUser } from "@/lib/db/users-db";
 import { jsonOk, handleApiError } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";
@@ -8,8 +8,11 @@ export const dynamic = "force-dynamic";
 const patchSchema = z.object({
   fullname: z.string().optional(),
   phone: z.string().optional(),
+  nik: z.string().optional(),
+  address: z.string().optional(),
   departmentId: z.number().optional(),
   positionId: z.number().optional(),
+  divisionId: z.number().nullable().optional(),
   status: z.enum(["active", "inactive"]).optional(),
   role: z.enum(["admin", "employee"]).optional(),
 });
@@ -26,8 +29,11 @@ export async function PATCH(
     await updateUser(Number(id), {
       fullname: body.fullname,
       phone: body.phone,
+      nik: body.nik,
+      address: body.address,
       departmentId: body.departmentId,
       positionId: body.positionId,
+      divisionId: body.divisionId,
       status: body.status,
       role: body.role,
     });

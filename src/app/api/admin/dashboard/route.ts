@@ -1,5 +1,5 @@
 import { getAuthUser, requireAuth, requireAdmin } from "@/lib/auth";
-import { getAdminDashboard } from "@/lib/users-db";
+import { getAdminDashboard } from "@/lib/db/users-db";
 import { jsonOk, handleApiError } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";

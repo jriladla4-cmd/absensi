@@ -7,7 +7,7 @@ import {
   createToken,
   type AuthUser,
 } from "@/lib/auth";
-import { toPublicUser } from "@/lib/users-db";
+import { toPublicUser } from "@/lib/db/users-db";
 import { jsonError, handleApiError } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";

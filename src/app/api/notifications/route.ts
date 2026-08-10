@@ -2,7 +2,7 @@ import { getAuthUser, requireAuth } from "@/lib/auth";
 import {
   listNotifications,
   markAllNotificationsRead,
-} from "@/lib/notifications-db";
+} from "@/lib/db/notifications-db";
 import { jsonOk, handleApiError } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";
